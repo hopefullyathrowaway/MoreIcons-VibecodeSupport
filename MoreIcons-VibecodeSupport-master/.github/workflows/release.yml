@@ -1,0 +1,21 @@
+name: Release Geode Mod
+
+on:
+  workflow_dispatch:
+
+jobs:
+  release:
+    name: Release mod
+    runs-on: ubuntu-latest
+    environment:
+      name: release
+      url: ${{ steps.mod-release.outputs.url }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hiimjasmine00/release-geode-mod@main
+        id: mod-release
+        with:
+          branch: master
+          token: ${{ secrets.GITHUB_TOKEN }}
