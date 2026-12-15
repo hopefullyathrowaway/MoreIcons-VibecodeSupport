@@ -30,9 +30,12 @@ class $modify(MIGarageLayer, GJGarageLayer) {
 
     static void onModify(ModifyBase<ModifyDerive<MIGarageLayer, GJGarageLayer>>& self) {
         (void)self.setHookPriorityAfterPost("GJGarageLayer::init", "weebify.separate_dual_icons");
+        (void)self.setHookPriorityAfterPost("GJGarageLayer::init", "vibecoded.separate-dual-icons");
         (void)self.setHookPriority("GJGarageLayer::onArrow", Priority::Replace);
         (void)self.setHookPriorityBeforePre("GJGarageLayer::onSelect", "weebify.separate_dual_icons");
+        (void)self.setHookPriorityBeforePre("GJGarageLayer::onSelect", "vibecoded.separate-dual-icons");
         (void)self.setHookPriorityAfterPost("GJGarageLayer::setupPage", "weebify.separate_dual_icons");
+        (void)self.setHookPriorityAfterPost("GJGarageLayer::setupPage", "vibecoded.separate-dual-icons");
     }
 
     bool init() {
@@ -414,6 +417,7 @@ class $modify(MIGarageLayer, GJGarageLayer) {
     void onCustomSelect(CCMenuItemSpriteExtra* sender) {
         auto f = m_fields.self();
         auto dual = MoreIcons::dualSelected();
+        log::info("[SDI support] onCustomSelect: dual={}, sdi detected={}", dual, MoreIcons::separateDualIcons != nullptr);
         auto info = more_icons::getNodeInfo(sender);
         auto type = sender->m_iconType;
         auto isIcon = type <= IconType::Jetpack;
