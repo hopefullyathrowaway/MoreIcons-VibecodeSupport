@@ -24,14 +24,20 @@ Mod* MoreIcons::separateDualIcons = nullptr;
 $on_mod(Loaded) {
     Icons::loadSettings();
     auto loader = Loader::get();
-    if (auto separateDualIcons = loader->getInstalledMod("weebify.separate_dual_icons")) {
-        if (separateDualIcons->isLoaded()) {
-            MoreIcons::separateDualIcons = separateDualIcons;
-        }
-        else if (separateDualIcons->shouldLoad()) {
-            ModStateEvent(ModEventType::Loaded, separateDualIcons).listen([separateDualIcons] {
-                MoreIcons::separateDualIcons = separateDualIcons;
-            }).leak();
+    // Supports the original Separate Dual Icons (Weebify) and the unofficial port (vibecoded)
+    for (auto sdiId : { "weebify.separate_dual_icons", "vibecoded.separate-dual-icons" }) {
+        if (auto separateDualIcons = loader->getInstalledMod(sdiId)) {
+            log::info("[SDI support] Found {} (loaded: {}, shouldLoad: {})", sdiId, separateDualIcons->isLoaded(), separateDualIcons->shouldLoad());
+            if (separateDualIcons->isLoaded()) {
+                if (!MoreIcons::separateDualIcons) MoreIcons::separateDualIcons = separateDualIcons;
+                log::info("[SDI support] Dual icons enabled via {}", sdiId);
+            }
+            else if (separateDualIcons->shouldLoad()) {
+                ModStateEvent(ModEventType::Loaded, separateDualIcons).listen([separateDualIcons, sdiId] {
+                    if (!MoreIcons::separateDualIcons) MoreIcons::separateDualIcons = separateDualIcons;
+                    log::info("[SDI support] Dual icons enabled via {} (after it loaded)", sdiId);
+                }).leak();
+            }
         }
     }
     if (auto customGamemodeColors = loader->getInstalledMod("rooot.custom-gamemode-colors")) {
