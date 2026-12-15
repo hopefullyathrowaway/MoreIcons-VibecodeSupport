@@ -15,7 +15,7 @@
 		"community": ""
 	},
 	"dependencies": {
-		"geode.node-ids": ">=v1.25.1"
+		"geode.node-ids": ">=v1.2.0"
 	},
 	"resources": {
 		"sprites": [
