@@ -25,6 +25,7 @@ Custom icons without the hassle.
 - [NyteLyte](https://gdbrowser.com/u/26352471) - Contributions to the mod
 - [0xilis](https://gdbrowser.com/u/3272359) - Contributions to the mod
 - [hiimjasmine00](https://gdbrowser.com/u/7466002) - Creator of the mod
+- Claude - Helped me port it into Geode v6
 
 ## License
 This mod is licensed under the [MIT License](https://github.com/hiimjasmine00/MoreIcons/blob/master/LICENSE).
